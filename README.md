@@ -1,16 +1,20 @@
 # PocoIsland
 
-Aplikasi Android pribadi untuk mencoba pulau kecil di layar. Gratis, lokal, tanpa iklan atau pelacakan. Perangkat uji utama: POCO X8 Pro Max yang sudah dimiliki pengguna; realme 9 Pro+ menjadi perangkat tambahan bila tersedia. POCO terhubung melalui ADB: Android 16 (API 36), HyperOS build `OS3.0.304.0.WPLIDXM`, model sistem `2602BPC18G`. Instalasi manual dan izin overlay sudah dikonfirmasi. Uji Mulai pada 0.1.0 gagal; setelah pembaruan 0.1.1, pengguna mengonfirmasi pulau bertuliskan PocoIsland muncul. ADB memverifikasi versi 0.1.1 dan layanan foreground aktif. Uji berhenti, kalibrasi, dan keandalan masih berlanjut.
+Aplikasi Android pribadi untuk mencoba pulau kecil di layar. Gratis, lokal, tanpa iklan atau pelacakan. Versi proof of concept: **0.1.3 standard**. Perangkat uji: POCO X8 Pro Max, model sistem `2602BPC18G`, Android 16/API 36, HyperOS `OS3.0.304.0.WPLIDXM`. realme 9 Pro+ menjadi perangkat tambahan bila tersedia.
 
 ## Status milestone 1
+
+Implementasi dan rangkaian uji dasar siap direview. Pengguna melaporkan Mulai/Berhenti, pencabutan/pemberian ulang izin, force stop/buka ulang dengan kalibrasi 6dp tersimpan, serta pembukaan/penggunaan rutin BCA mobile, GoPay, dan Bank Jago berjalan normal pada kondisi yang diuji. Hasil ini terbatas pada skenario/perangkat tersebut, tanpa transaksi. Lihat ringkasan terkini dan bukti di [TESTING.md](TESTING.md).
+
+Lock screen bertema Dynamic Island membuat visibilitas pulau saat terkunci belum dapat disimpulkan. Dua tes instrumentasi belum dijalankan; reboot/penggunaan semalam dan performa release belum diukur. Status ini bukan klaim siap rilis. Milestone 2 menunggu review/arahan pengguna.
 
 Proyek Kotlin/Compose sudah dibuat. Varian `standard` menyediakan halaman izin, kalibrasi x/y/lebar/tinggi dalam dp, pilihan di bawah status bar atau mendekati kamera, serta Mulai/Berhenti. Ketuk pulau untuk menghentikan layanan. Posisi disimpan lokal; status berjalan tidak disimpan. Pulau dilepas saat layar mati/terkunci dan muncul kembali setelah dibuka selama layanan masih hidup. Tidak ada pemulihan otomatis setelah force stop atau proses mati.
 
 Versi 0.1.1 menghubungkan konteks service ke layar utama sebelum membuat window context. Android mensyaratkan konteks yang terkait layar untuk operasi ini; lihat [Context.createWindowContext](https://developer.android.com/reference/android/content/Context#createWindowContext(int,%20android.os.Bundle)). Error layanan hanya dicatat ke Logcat pada build debug, tanpa membaca layar atau data aplikasi lain. Fungsi overlay tetap harus dibuktikan melalui checklist perangkat.
 
-Pengujian perangkat: posisi vertikal 6dp cocok menurut pengguna, ketuk untuk berhenti/Mulai lagi berhasil, dan overlay tetap terlihat saat langsung menuju Home. Masalah pulau tidak kembali setelah kunci layar pada 0.1.1 diperbaiki di 0.1.2; pengguna mengonfirmasi pemulihan setelah unlock sekarang berhasil. Geser homescreen, ketuk ikon, scroll Setelan, dan keyboard juga normal dengan overlay aktif menurut pengguna. Lock screen bertema Dynamic Island membuat pemeriksaan visual di layar terkunci belum dapat disimpulkan. Uji orientasi, pencabutan izin, dan aplikasi finansial masih berlanjut.
+Pengujian perangkat: posisi vertikal 6dp cocok menurut pengguna, ketuk untuk berhenti/Mulai lagi berhasil, dan overlay tetap terlihat saat langsung menuju Home. Masalah pulau tidak kembali setelah kunci layar pada 0.1.1 diperbaiki di 0.1.2; pengguna mengonfirmasi pemulihan setelah unlock berhasil. Geser homescreen, ketuk ikon, scroll Setelan, dan keyboard juga normal dengan overlay aktif menurut pengguna.
 
-Nilai 6dp tetap tersimpan setelah rotasi pada uji pengguna, tetapi posisi landscape 0.1.2 belum mengikuti kamera. Versi 0.1.3 membuat mode kamera mengikuti rotasi layar dengan posisi, kapsul, dan area sentuh ikut berputar. Kalibrasikan saat HP tegak; jarak atas menjadi jarak dari sisi kamera saat mendatar. Fallback "Di bawah status bar" tetap tersedia. Versi 0.1.3 lolos build dan 18 unit test; penempatan nyata di kamera landscape masih menunggu uji pengguna. Data cutout memakai [API resmi Android](https://developer.android.com/reference/android/view/DisplayCutout#getBoundingRects()), tanpa akses layar atau izin baru.
+Nilai 6dp tetap tersimpan setelah rotasi pada uji pengguna. Versi 0.1.3 membuat mode kamera mengikuti rotasi layar dengan posisi, kapsul, dan area sentuh ikut berputar; pengguna merespons positif setelah panduan uji, tetapi tiap arah landscape belum dirinci terpisah. Kalibrasikan saat HP tegak; jarak atas menjadi jarak dari sisi kamera saat mendatar. Fallback "Di bawah status bar" tetap tersedia. Versi 0.1.3 lolos build dan 18 unit test. Data cutout memakai [API resmi Android](https://developer.android.com/reference/android/view/DisplayCutout#getBoundingRects()), tanpa akses layar atau izin baru.
 
 Belum ada varian enhanced, aksesibilitas, pembacaan notifikasi, media, animasi, tile, atau integrasi baterai. Milestone 2 menunggu review milestone 1 dan hasil pengujian perangkat.
 
@@ -27,7 +31,7 @@ Belum ada varian enhanced, aksesibilitas, pembacaan notifikasi, media, animasi, 
 | Android SDK | API 37 (`android-37.0`), Build Tools 36.0.0 |
 | Minimum Android | API 26 / Android 8.0 |
 | ADB | Terpasang; setelah kabel dan debugging disiapkan, POCO terdeteksi dengan status `device` |
-| Git | Repository lokal dengan remote GitHub; riwayat tersedia lewat git log. Push belum dilakukan pada sesi ini |
+| Git | Snapshot fbd2ac7 berhasil dipush ke main dan diverifikasi pada sesi push; riwayat tersedia lewat git log |
 
 Versi dipatok agar build dapat diulang. Versi stabil yang lebih baru tersedia; pembaruan dapat diuji terpisah. [Kompatibilitas AGP 9.1.1](https://developer.android.com/build/releases/agp-9-1-0-release-notes), [Java/Gradle](https://docs.gradle.org/current/userguide/compatibility.html), [Kotlin bawaan AGP](https://developer.android.com/build/migrate-to-built-in-kotlin).
 

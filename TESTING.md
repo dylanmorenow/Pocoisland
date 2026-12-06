@@ -19,6 +19,26 @@ Use release build for final measurements. Compare matched baseline and enabled u
 ## Release gate
 No unresolved banking blocker in chosen mode, no crash in routine use, no sensitive data persistence, permissions audited, performance measured, manual stop works. Document exceptions honestly.
 
+## Status akhir uji dasar milestone 1 — 0.1.3
+
+Implementasi standard overlay dan rangkaian uji dasar siap untuk review pengguna. Ini status proof of concept milestone 1, bukan pernyataan bahwa release gate di atas sudah terpenuhi. Milestone 2 belum dimulai.
+
+| Pemeriksaan | Hasil terakhir | Bukti/batas |
+| --- | --- | --- |
+| Build APK utama, unit test, lint | PASS: build berhasil, 18 tes lulus, lint 0 error/11 warning | Hasil otomatis terakhir untuk kode 0.1.3; sesi lanjut hanya mengubah dokumentasi |
+| Izin manual, Mulai, ketuk pulau, tombol Berhenti | PASS menurut pengguna | Pulau muncul/hilang dan status layanan sesuai |
+| Pencabutan dan pemberian ulang izin | PASS menurut pengguna | Pencabutan menghentikan layanan; pemberian ulang tidak memulai otomatis |
+| Kalibrasi portrait dan penyimpanan | PASS menurut pengguna: 6dp, mode kamera | Nilai bertahan setelah rotasi dan force stop/buka ulang |
+| Landscape mengikuti kamera | Diterima pengguna setelah 0.1.3 | Perincian kedua arah dan sentuhan setelah rotasi belum dicatat terpisah |
+| Homescreen, sentuhan luar, scroll, keyboard | PASS menurut pengguna | Skenario rutin yang dijelaskan pada catatan di bawah |
+| Pemulihan setelah unlock | PASS menurut pengguna setelah 0.1.2 | Visibilitas saat terkunci sendiri tetap INCONCLUSIVE karena tema |
+| Paksa berhenti/buka ulang | PASS menurut pengguna | Layanan tetap berhenti; bukan hasil reboot/proses dibunuh OS/semalam |
+| BCA mobile, GoPay, Bank Jago | PASS terbatas menurut pengguna untuk idle, aktif, dan dihentikan manual | Pembukaan/penggunaan rutin yang dicoba, tanpa transaksi; bukan jaminan semua menu/versi/firmware |
+| Tes instrumentasi | NOT RUN; APK tes berhasil dibangun | Dua tes belum dieksekusi karena instalasi USB masih dibatasi |
+| Performa dan keandalan release | NOT RUN | PSS, baterai, FPS, ukuran release, reboot, semalam belum diukur |
+
+BCA mobile dan Bank Jago tidak memiliki baseline sebelum pemasangan; myBCA tidak diuji. Tidak mengubah tema atau perlindungan sistem untuk memaksa overlay. Semua hasil fisik yang diberi label "menurut pengguna" berasal dari laporan pengguna, bukan screenshot atau pengamatan layar oleh agent. Detail historis berikut mempertahankan kondisi dan hasil pada saat langkah tersebut dilakukan; ringkasan ini merupakan status terkini.
+
 ## Hasil pengembangan milestone 1 — 6 Desember 2026 (WIB)
 
 Host: Windows 11 x64, Android Studio AI-262.10968.63.2622.17032966, Java Studio 25.0.4.1, Gradle 9.4.1, AGP 9.1.1, Kotlin/Compose compiler 2.2.10, SDK 37, Build Tools 36.0.0. Aplikasi 0.1.0, standard, `com.pocoisland.app`. Pada tahap build awal belum ada pengujian emulator atau ponsel fisik. Pembaruan perangkat dan laporan pengguna dicatat terpisah di bawah.
@@ -86,9 +106,9 @@ Lakukan sendiri, tanpa transaksi. Harapan tiap kondisi: aplikasi bank dapat dibu
 
 | Aplikasi | Baseline PocoIsland belum terpasang | Standard terpasang, layanan berhenti (idle) | Standard overlay aktif | Standard dihentikan lewat Berhenti (paused untuk M1) | Izin overlay dicabut bila perlu |
 | --- | --- | --- | --- | --- | --- |
-| BCA Mobile | NOT RUN: belum diunduh/data belum dipindahkan menurut pengguna | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| Bank Jago | NOT RUN: belum diunduh/data belum dipindahkan menurut pengguna | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| GoPay | PASS terbatas: berhasil dibuka menurut pengguna; login/navigasi belum dikonfirmasi | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| BCA mobile | NOT RUN: belum tersedia pada baseline awal | PASS terbatas: aplikasi berhasil dibuka menurut pengguna; nama kemudian dikonfirmasi | PASS terbatas: normal pada langkah overlay aktif menurut pengguna | PASS terbatas: tetap normal setelah Berhenti menurut pengguna | NOT RUN |
+| Bank Jago | NOT RUN: belum tersedia pada baseline awal | PASS terbatas: berhasil dibuka menurut pengguna | PASS terbatas: normal pada langkah overlay aktif menurut pengguna | PASS terbatas: tetap normal setelah Berhenti menurut pengguna | NOT RUN |
+| GoPay | PASS terbatas: berhasil dibuka menurut pengguna; login/navigasi belum dikonfirmasi | PASS terbatas: berhasil dibuka menurut pengguna | PASS terbatas: dibuka normal, pulau tetap terlihat menurut pengguna | PASS terbatas: tetap normal setelah Berhenti menurut pengguna | NOT RUN |
 
 Jika bank menolak kondisi aktif, hentikan pengujian kondisi itu, tekan Berhenti dan/atau cabut izin lewat pengaturan resmi. Jangan menyamarkan status layanan. Standard M1 belum memiliki deteksi aplikasi bank atau pause otomatis. Enhanced/accessibility: N/A untuk APK ini, uji pada milestone terkait setelah review.
 
@@ -259,3 +279,61 @@ Pengguna mengizinkan commit lokal. Kandidat snapshot diperiksa dengan `git diff 
 Path profil dalam README/rekaman perintah di atas diganti variabel portabel. Metadata commit memakai alamat noreply yang sesuai akun GitHub terhubung. Wrapper shell diberi executable bit dan aturan LF; batch memakai CRLF. Kode aplikasi tidak diubah dalam langkah persiapan commit, sehingga build/18 unit test terakhir tetap menjadi bukti validasi kode; tes tidak dijalankan ulang hanya untuk dokumentasi dan aturan Git. Dua tes instrumentasi serta sisa uji perangkat tetap belum selesai.
 
 Status GitHub saat pemeriksaan: repo yang diberikan pengguna sudah PUBLIC dan masih kosong. Langkah ini hanya membuat commit lokal; tidak melakukan push atau mengubah visibilitas repo.
+
+## Pemeriksaan awal setelah pengguna meminta lanjut
+
+Sesudah commit lokal, pengguna mengizinkan push. Commit fbd2ac7 berhasil dipush ke origin/main dan SHA remote diverifikasi sama dengan lokal pada sesi push. Pada awal sesi lanjut, `git status --short --branch` menunjukkan working tree bersih pada main dengan tracking origin/main; HEAD masih fbd2ac7. Tidak menjalankan build/tes ulang karena kode tidak berubah.
+
+`adb devices -l` berhasil dijalankan, tetapi tidak ada perangkat terdeteksi. Tidak membaca versi/izin/layanan ponsel pada tahap ini. Pengujian manual dapat dilanjutkan tanpa kabel: minta pengguna membuka PocoIsland, memastikan label 0.1.3, menekan Mulai lalu tombol Berhenti di halaman, dan melaporkan pulau hilang serta status layanan berhenti. Hasil uji tombol tersebut masih NOT RUN.
+
+### Tombol Berhenti di halaman — 0.1.3
+
+Pengguna mengonfirmasi pulau hilang dan status menjadi "Layanan: berhenti" setelah menekan Mulai lalu tombol Berhenti di halaman PocoIsland: PASS menurut pengguna. Ini mengonfirmasi kontrol berhenti di halaman, terpisah dari ketuk pulau yang sudah diuji sebelumnya. Tidak ada verifikasi ADB karena perangkat belum terhubung.
+
+Uji berikutnya: Mulai, buka halaman izin overlay sistem, cabut izin PocoIsland secara manual, lalu kembali ke aplikasi. Harapan: pulau hilang, status izin belum diberikan, layanan berhenti; pesan izin dicabut boleh muncul. Hasil pencabutan izin masih NOT RUN.
+
+### Pencabutan izin overlay — 0.1.3
+
+Pengguna mengonfirmasi hasil sesuai langkah uji: setelah izin overlay dicabut secara manual dan kembali ke PocoIsland, pulau hilang, status izin belum diberikan, dan layanan berhenti. PASS menurut pengguna; tidak memverifikasi melalui ADB atau mengasumsikan mekanisme internal penghentian proses pada firmware ini.
+
+Uji berikutnya: berikan izin overlay kembali secara manual, kembali ke halaman PocoIsland, dan amati sebelum menekan Mulai. Harapan: izin diberikan tetapi layanan tetap berhenti dan pulau tidak otomatis muncul. Hasil pemberian ulang tanpa mulai otomatis masih NOT RUN.
+
+### Pemberian izin ulang tidak memulai overlay otomatis — 0.1.3
+
+Pengguna mengonfirmasi izin kembali diberikan, layanan tetap berhenti, dan pulau tidak muncul sebelum menekan Mulai. PASS menurut pengguna untuk alur pemberian ulang izin tanpa mulai otomatis. Izin saat terakhir dilaporkan aktif, layanan berhenti. Tidak mengubah izin atau layanan melalui ADB.
+
+Uji berikutnya: Mulai kembali, hentikan PocoIsland secara manual melalui Info aplikasi > Paksa berhenti, lalu buka ulang aplikasi. Harapan: pulau hilang setelah force stop, tidak pulih otomatis, layanan tetap berhenti saat aplikasi dibuka ulang, dan kalibrasi jarak atas tetap 6dp. Hasil force stop/persistensi masih NOT RUN.
+
+### Paksa berhenti dan kalibrasi tersimpan — 0.1.3
+
+Pengguna mengonfirmasi hasil setelah langkah force stop dan buka ulang: layanan tetap berhenti dan jarak atas masih 6dp. PASS menurut pengguna untuk skenario manual ini. Tidak menyamakan force stop dengan seluruh kondisi proses dibunuh OS, reboot, atau penggunaan semalam; kondisi tersebut belum diuji.
+
+Uji berikutnya: biarkan layanan PocoIsland berhenti, buka GoPay dan coba navigasi menu biasa tanpa transaksi. Ini mengisi kondisi standard terpasang/idle; baseline pembukaan sebelum pemasangan sudah dilaporkan sebelumnya. Hasil GoPay pada kondisi idle masih NOT RUN.
+
+### Pembukaan BCA, GoPay, dan Bank Jago pada langkah idle — 0.1.3
+
+Setelah instruksi membiarkan layanan berhenti dan membuka GoPay, pengguna melaporkan "saya buka bca gpay bank jago aman". Dicatat sebagai PASS terbatas untuk pembukaan ketiga aplikasi pada langkah kondisi idle. Tidak menganggap login, seluruh navigasi, transaksi, atau kondisi overlay aktif sudah teruji. Aplikasi BCA belum dirinci apakah BCA mobile atau myBCA; konfirmasi nama tepat masih diperlukan. BCA dan Bank Jago kini dilaporkan tersedia, berbeda dari baseline awal ketika belum diunduh/data belum dipindahkan. Tidak merekonstruksi baseline sebelum pemasangan untuk keduanya.
+
+Uji berikutnya: mulai overlay secara manual, lalu buka GoPay dan coba navigasi biasa tanpa transaksi. Catat apakah aplikasi terbuka normal dan apakah sistem/aplikasi menyembunyikan overlay. Hormati penyembunyian/penolakan; bila ditolak, hentikan overlay dengan kontrol resmi dan laporkan pesan umum. Hasil kondisi aktif masih NOT RUN.
+
+### GoPay dengan overlay aktif — 0.1.3
+
+Pengguna menjawab afirmatif pada uji GoPay normal dengan overlay aktif. Ketika diminta memperjelas apakah tulisan PocoIsland masih terlihat atau hilang, pengguna mengonfirmasi "masi dan drtd selalu ada". Dicatat sebagai PASS terbatas: GoPay dilaporkan normal dan pulau tetap terlihat selama uji tersebut. Tidak menyimpulkan transaksi, seluruh menu, atau seluruh versi aplikasi sudah kompatibel; tidak membaca layar atau data GoPay.
+
+Berikutnya konfirmasi BCA dan Bank Jago dengan overlay aktif. Nama aplikasi BCA belum dipastikan (BCA mobile atau myBCA). Uji sebelumnya ketika pengguna menyebut ketiganya aman dicatat pada langkah idle; jangan menganggap kondisi aktif untuk BCA/Jago sudah dikonfirmasi hanya dari laporan GoPay ini.
+
+### BCA dan Bank Jago pada langkah overlay aktif — 0.1.3
+
+Setelah instruksi membiarkan pulau aktif dan mencoba BCA serta Bank Jago dengan navigasi biasa tanpa transaksi, pengguna menjawab "aman". PASS terbatas menurut pengguna untuk kondisi yang dicoba. Tidak menyimpulkan transaksi/login baru/seluruh menu atau versi lain sudah diuji. Visibilitas pulau pada masing-masing aplikasi tidak dijelaskan terpisah; hanya pada GoPay sebelumnya dikonfirmasi tetap terlihat. Nama tepat aplikasi BCA masih belum dijawab, sehingga catatan tidak boleh diatribusikan khusus ke BCA mobile atau myBCA sebelum konfirmasi.
+
+### Nama BCA dikonfirmasi dan uji penghentian setelah kondisi aktif
+
+Pengguna menjawab "bca mo" pada pertanyaan BCA mobile atau myBCA; identitas aplikasi uji dicatat sebagai **BCA mobile**. Catatan BCA sebelumnya kini berlaku untuk BCA mobile, bukan myBCA. Tidak ada hasil uji myBCA.
+
+Uji penutup matriks finansial: tekan Berhenti di PocoIsland setelah pengujian overlay aktif, pastikan pulau hilang, lalu buka kembali BCA mobile, GoPay, dan Bank Jago dengan navigasi biasa tanpa transaksi. Harapan: ketiganya tetap normal. Ini kondisi standard dihentikan manual (paused pada matriks M1); hasil masih NOT RUN sampai dikonfirmasi pengguna.
+
+### Hasil setelah overlay dihentikan manual — penutup uji dasar
+
+Pengguna mengonfirmasi ketiga aplikasi tetap normal setelah langkah Berhenti dan pembukaan kembali BCA mobile, GoPay, serta Bank Jago. PASS terbatas menurut pengguna untuk kondisi standard dihentikan manual. Tidak ada transaksi atau pengamatan layar oleh agent. Status terakhir yang dilaporkan: pulau dihentikan melalui kontrol aplikasi.
+
+Uji dasar milestone 1 siap direview dengan batas yang tercatat pada ringkasan di atas. Kode aplikasi tidak diubah selama sesi pengujian lanjutan; hanya README/ROADMAP/START_CODEX/TESTING/CHANGELOG diperbarui. Hasil build 18 unit test dan lint terakhir digunakan kembali; tidak menjalankan tes ulang untuk perubahan dokumentasi saja. Tunggu review/arahan pengguna sebelum milestone 2.

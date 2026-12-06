@@ -1,11 +1,27 @@
 # Changelog
 
+## Milestone 1 — uji dasar siap review
+
+- Pengguna mengonfirmasi BCA mobile, GoPay, dan Bank Jago tetap normal setelah overlay dihentikan manual. Matriks kini mencatat hasil terbatas untuk kondisi idle, aktif, dan dihentikan manual, tanpa transaksi.
+- Menutup rangkaian uji dasar 0.1.3: Mulai/Berhenti, pencabutan/pemberian ulang izin, force stop dengan kalibrasi 6dp tersimpan, serta penggunaan rutin dengan aplikasi finansial sudah dilaporkan berhasil. Hasil awal homescreen, sentuhan luar, keyboard, dan pemulihan unlock tetap tercatat; landscape diterima pengguna setelah perbaikan.
+- Merapikan README, roadmap, dan checkpoint untuk review pengguna. Visibilitas lock screen masih tidak dapat disimpulkan karena tema; rincian landscape per arah, dua tes instrumentasi, keandalan semalam/reboot, dan performa release belum dinyatakan lulus.
+- Tidak mengubah kode aplikasi/versi APK pada sesi QA lanjutan. Hasil build, 18 unit test, dan lint terakhir tetap digunakan; tidak mengulang tes untuk dokumentasi saja. Milestone 2 belum dimulai dan menunggu review/arahan pengguna.
+
 ## Snapshot Git milestone 1 — 2026-12-06
 
 - Pengguna mengizinkan commit lokal sebelum melanjutkan jeda. Snapshot memuat proyek standard 0.1.3, dokumentasi, checkpoint, dan tes; milestone 1 belum dinyatakan sepenuhnya selesai.
 - Membuat path SDK/profil pada panduan lebih portabel, menambah pengecualian env, material signing, APK/AAB, dan log. local.properties serta hasil build tetap diabaikan. Pemeriksaan pola kredensial pada kandidat commit tidak menemukan hasil; bukan audit keamanan menyeluruh.
 - Menggunakan identitas noreply dari akun GitHub yang sudah terhubung untuk metadata commit, tanpa mengubah konfigurasi Git global. Push dan perubahan visibilitas repo tidak dilakukan pada langkah ini.
 - Menetapkan executable bit/LF untuk gradlew dan aturan CRLF untuk batch agar checkout lintas sistem tetap dapat digunakan. Pemeriksaan staging dan diff lulus. Repo GitHub terkonfirmasi sudah PUBLIC; tidak mengubah visibilitasnya.
+- Snapshot fbd2ac7 kemudian berhasil dipush dan SHA origin/main diverifikasi sama dengan lokal atas permintaan pengguna. Pengguna meminta melanjutkan pengujian milestone 1; checkpoint diperbarui. Pemeriksaan awal sesi lanjut tidak mendeteksi perangkat ADB; uji manual tombol Berhenti belum dilakukan.
+- Pada sesi lanjut, pengguna mengonfirmasi tombol Berhenti di halaman menghilangkan pulau dan mengubah status layanan menjadi berhenti pada 0.1.3. PASS menurut pengguna; pengujian berlanjut ke pencabutan izin manual.
+- Pengguna mengonfirmasi pencabutan izin overlay manual menghilangkan pulau, menampilkan status izin belum diberikan, dan menghentikan layanan. PASS menurut pengguna pada 0.1.3; uji pemberian ulang izin tanpa mulai otomatis masih berlanjut.
+- Pengguna mengonfirmasi pemberian ulang izin overlay tidak menyalakan pulau atau layanan otomatis. PASS menurut pengguna pada 0.1.3; pengujian berikutnya force stop dan kalibrasi tersimpan.
+- Pengguna mengonfirmasi setelah Paksa berhenti dan buka ulang, layanan tetap berhenti dan jarak atas masih 6dp pada 0.1.3. PASS menurut pengguna; reboot, proses dibunuh OS, dan penggunaan semalam belum diuji. Pengujian berlanjut ke GoPay dengan layanan berhenti.
+- Pengguna melaporkan BCA, GoPay, dan Bank Jago berhasil dibuka pada langkah dengan layanan berhenti. PASS terbatas untuk pembukaan, bukan seluruh navigasi/login atau kondisi overlay aktif. Jenis aplikasi BCA masih perlu dikonfirmasi. Uji GoPay dengan overlay aktif disiapkan.
+- GoPay pada uji overlay aktif dilaporkan normal; pengguna memperjelas tulisan PocoIsland tetap terlihat terus. PASS terbatas untuk kondisi yang dicoba pada 0.1.3. Konfirmasi kondisi aktif BCA/Jago dan nama aplikasi BCA masih diperlukan.
+- Pengguna melaporkan BCA dan Bank Jago aman pada langkah overlay aktif. PASS terbatas untuk kondisi yang dicoba; nama tepat BCA belum dijawab dan visibilitas pulau di kedua aplikasi tidak dirinci terpisah. Tidak ada uji transaksi.
+- Pengguna memperjelas aplikasi BCA yang diuji adalah BCA mobile. Matriks diperbarui; myBCA tidak diuji. Langkah penutup adalah pembukaan ketiga aplikasi setelah overlay dihentikan manual.
 
 ## 0.1.3 — 2026-12-06 — Kalibrasi kamera mengikuti rotasi
 
